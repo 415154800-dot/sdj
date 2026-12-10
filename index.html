@@ -3,12 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Merry Christmas · 圣诞限定动态明信片</title>
+<title>圣诞限定明信片 · 愿冬日星光常伴你左右</title>
+<meta name="description" content="轻触拆开你的圣诞限定火漆明信片，聆听冬日八音盒祝福 ❄" />
+<meta property="og:title" content="Merry Christmas · 圣诞限定明信片" />
+<meta property="og:description" content="轻触拆开你的圣诞限定火漆明信片，聆听冬日八音盒祝福 ❄" />
+<meta property="og:image" content="./bg.jpg" />
+<meta property="og:type" content="website" />
+
 <style>
   :root {
     --bg: #070a12;
-    --glass: rgba(14, 17, 26, 0.78);
-    --border: rgba(253, 230, 138, 0.32);
+    --glass: rgba(14, 17, 26, 0.85);
+    --border: rgba(253, 230, 138, 0.35);
     --gold: #d97706;
     --amber: #f59e0b;
     --champagne: #fde68a;
@@ -25,7 +31,7 @@
     user-select: none;
   }
 
-  /* ================= 1. 全屏动态视频 & 高清兜底图舞台 ================= */
+  /* 全屏高清视频舞台 */
   .media-stage {
     position: fixed;
     inset: 0;
@@ -37,30 +43,31 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    filter: contrast(1.04) saturate(1.06);
   }
+  /* 禁用浏览器默认的视频画中画悬浮图标 */
+  video::-webkit-media-controls { display: none !important; }
 
   .vignette {
     position: fixed;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(6, 9, 16, 0.5) 0%, rgba(6, 9, 16, 0.05) 28%, rgba(6, 9, 16, 0.1) 70%, rgba(6, 9, 16, 0.75) 100%),
-      radial-gradient(circle at 50% 50%, transparent 52%, rgba(4, 6, 12, 0.55) 100%);
+    background: linear-gradient(180deg, rgba(4, 6, 12, 0.35) 0%, transparent 18%, transparent 78%, rgba(4, 6, 12, 0.52) 100%);
   }
 
-  /* ================= 2. 左上角黑胶唱片圣诞音乐开关（默认播放） ================= */
+  /* 左上角黑胶唱片圣诞音乐开关 */
   .music-disc {
     position: fixed; top: 18px; left: 18px; z-index: 45;
     display: flex; align-items: center; gap: 9px;
-    background: rgba(12, 15, 24, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(12, 15, 24, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--border);
     padding: 6px 14px 6px 8px;
     border-radius: 999px;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
   }
   .disc-icon {
     width: 26px; height: 26px; border-radius: 50%;
@@ -72,14 +79,14 @@
   @keyframes spinDisc { to { transform: rotate(360deg); } }
   .music-label { font-size: 11.5px; color: var(--champagne); font-weight: 600; letter-spacing: 0.5px; }
 
-  /* ================= 3. 顶部杂志风标题 ================= */
+  /* 顶部杂志风标题 */
   .editorial-header {
     position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
     z-index: 20; text-align: center; pointer-events: none; width: 88vw;
   }
   .ed-sub {
     font-size: 10px; letter-spacing: 4px; color: var(--champagne);
-    text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.85); margin-bottom: 2px;
+    text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.9); margin-bottom: 2px;
   }
   .ed-title {
     font-family: "Georgia", "Times New Roman", serif;
@@ -89,37 +96,25 @@
     background: linear-gradient(180deg, #ffffff 30%, #fde68a 85%, #d97706 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.85));
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.9));
   }
 
-  /* ================= 4. 右上角定制工作台 ================= */
-  .studio-pill {
-    position: fixed; top: 18px; right: 18px; z-index: 40;
-    background: rgba(12, 15, 24, 0.72);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    color: var(--champagne);
-    font-size: 12px; font-weight: 600; letter-spacing: 1px;
-    padding: 8px 15px; border-radius: 999px; cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
-  }
+  /* 创作者定制弹窗（默认彻底隐藏！仅在网址加 ?edit=1 时出现） */
   .workbench {
-    position: fixed; top: 18px; right: 18px; z-index: 50;
-    width: 315px; max-width: calc(100vw - 36px);
+    display: none;
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 80;
+    width: 330px; max-width: calc(100vw - 36px);
     background: var(--glass);
     backdrop-filter: blur(26px) saturate(180%);
     -webkit-backdrop-filter: blur(26px) saturate(180%);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 18px;
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.88);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    padding: 20px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.92);
   }
-  .workbench.hidden {
-    transform: translateY(-24px) scale(0.94);
-    opacity: 0;
-    pointer-events: none;
-  }
+  .workbench.active { display: block; }
+
   .wb-top {
     display: flex; align-items: center; justify-content: space-between;
     padding-bottom: 10px; margin-bottom: 12px;
@@ -139,28 +134,17 @@
     border-radius: 10px; padding: 8px 11px; color: #fff; font-size: 12.5px;
     outline: none; font-family: inherit;
   }
-  .upload-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(255,255,255,0.05); border: 1px dashed rgba(253, 230, 138, 0.35);
-    border-radius: 10px; padding: 7px 11px; margin-bottom: 10px; font-size: 11.5px; color: var(--champagne);
-    cursor: pointer;
-  }
   .btn-wx {
     width: 100%; padding: 11px; border-radius: 12px; border: none;
     background: linear-gradient(135deg, #10b981, #059669);
     color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
     box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
   }
-  .local-warn {
-    display: none; margin-top: 9px; padding: 8px 10px; border-radius: 9px;
-    background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45);
-    font-size: 11px; color: #fde68a; line-height: 1.45;
-  }
 
-  /* ================= 5. 高定立体圣诞明信片贺卡（靠下紧凑布局，不挡圣诞老人） ================= */
+  /* 高定立体圣诞明信片贺卡 */
   .postcard-stage {
     position: fixed;
-    bottom: 22px;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 30;
@@ -261,29 +245,20 @@
     display: flex; align-items: center; justify-content: space-between;
     font-size: 11px; color: #92400e;
   }
+  .pc-btns { display: flex; gap: 6px; }
   .pc-reopen {
     background: rgba(180, 83, 9, 0.12); border: 1px solid rgba(180, 83, 9, 0.35);
-    color: #7c2d12; padding: 4px 11px; border-radius: 99px; font-size: 11px; cursor: pointer;
+    color: #7c2d12; padding: 4px 10px; border-radius: 99px; font-size: 11px; cursor: pointer;
   }
-
-  .wx-overlay {
-    position: fixed; inset: 0; z-index: 90;
-    background: rgba(0,0,0,0.86); backdrop-filter: blur(8px);
-    display: none; flex-direction: column; align-items: flex-end; padding: 26px 30px;
-    color: var(--champagne); font-size: 15px; line-height: 1.8; text-align: right;
-  }
-  .wx-overlay.show { display: flex; }
 </style>
 </head>
 <body>
 
-<!-- 全屏视频 & 静态高清图双模背景舞台 -->
 <div class="media-stage" id="mediaStage">
-  <video class="bg-video" id="bgVideo" src="./bg.mp4" poster="./bg.jpg" autoplay loop muted playsinline webkit-playsinline></video>
+  <video class="bg-video" id="bgVideo" src="./bg.mp4" poster="./bg.jpg" autoplay loop muted playsinline webkit-playsinline disablePictureInPicture></video>
 </div>
 <div class="vignette"></div>
 
-<!-- 左上角黑胶唱片音乐盒（一进页面默认开启播放） -->
 <div class="music-disc playing" id="musicBtn" onclick="toggleMusic()">
   <div class="disc-icon">♫</div>
   <span class="music-label" id="musicText">圣诞八音盒播放中</span>
@@ -294,19 +269,12 @@
   <div class="ed-title">Merry Christmas</div>
 </div>
 
-<button class="studio-pill" onclick="toggleWorkbench(true)">✦ 定制明信片</button>
-
+<!-- 定制明信片弹窗（默认彻底隐藏，点“写一张给朋友”或加 ?edit=1 才弹出） -->
 <aside class="workbench" id="workbench">
   <div class="wb-top">
-    <div class="wb-brand"><span class="wb-dot"></span><span>POSTCARD STUDIO</span></div>
-    <button class="wb-hide" onclick="toggleWorkbench(false)">收起预览</button>
+    <div class="wb-brand"><span class="wb-dot"></span><span>定制专属圣诞明信片</span></div>
+    <button class="wb-hide" onclick="toggleWorkbench(false)">关闭 ✕</button>
   </div>
-
-  <label class="upload-row">
-    <span>🎬 替换背景视频 / 图片（本地预览）</span>
-    <span style="font-size:10px;opacity:0.85;">选择文件</span>
-    <input type="file" accept="video/mp4,video/webm,image/*" style="display:none;" onchange="loadCustomMedia(this)" />
-  </label>
 
   <div class="inp-group">
     <label>收件人称呼</label>
@@ -314,14 +282,11 @@
   </div>
 
   <div class="inp-group">
-    <label>明信片祝福正文（将逐字缓缓浮现）</label>
+    <label>明信片祝福正文</label>
     <textarea class="inp-control" id="wishBody" rows="3" oninput="refreshCardPreview()">愿这个冬天的每一片雪花，都为你带来温柔与惊喜。圣诞快乐，愿你新的一年所求皆如愿，平安喜乐常相伴。</textarea>
   </div>
 
-  <button class="btn-wx" onclick="generateWechatLink()">复制微信专属明信片链接</button>
-  <div class="local-warn" id="localWarn">
-    ⚠️ 当前为本地文件（file:///），微信无法访问本地 C 盘！请将 <b>index.html</b>、<b>bg.mp4</b>（及 <b>bg.jpg</b>）一起上传到你的 <b>daimaxiaoxiong.top</b> 仓库后再复制链接发微信。
-  </div>
+  <button class="btn-wx" onclick="generateWechatLink()">复制专属链接发给好友</button>
 </aside>
 
 <div class="postcard-stage">
@@ -350,48 +315,21 @@
     </div>
 
     <div class="pc-footer">
-      <span>✦ 愿圣诞星光与暖意常伴你左右</span>
-      <button class="pc-reopen" onclick="replayTypewriter()">重播寄语 ↻</button>
+      <span>✦ 圣诞星光常伴左右</span>
+      <div class="pc-btns">
+        <button class="pc-reopen" onclick="replayTypewriter()">重播 ↻</button>
+        <button class="pc-reopen" onclick="toggleWorkbench(true)">我也写一张 ✎</button>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="wx-overlay" id="wxOverlay" onclick="this.classList.remove('show')">
-  <div style="font-size:28px;">↗</div>
-  <div><b>微信专属明信片链接已复制！</b></div>
-  <div>直接粘贴发到微信聊天框，好友点开即可观看动态雪夜视频与逐字浮现的明信片。</div>
-</div>
-
 <script>
-// ================= 0. 视频加载兜底 & 本地预览切换 =================
 const bgVideo = document.getElementById('bgVideo');
-const mediaStage = document.getElementById('mediaStage');
+bgVideo.addEventListener('error', () => { bgVideo.style.display = 'none'; });
 
-// 如果还没放入 bg.mp4，自动隐藏 video 标签无缝退回到 bg.jpg 静态图
-bgVideo.addEventListener('error', () => {
-  bgVideo.style.display = 'none';
-});
-
-function loadCustomMedia(input) {
-  const f = input.files && input.files[0];
-  if (!f) return;
-  const url = URL.createObjectURL(f);
-  if (f.type.startsWith('video/')) {
-    bgVideo.style.display = 'block';
-    bgVideo.src = url;
-    bgVideo.play();
-  } else {
-    bgVideo.style.display = 'none';
-    mediaStage.style.backgroundImage = `url('${url}')`;
-  }
-}
-
-// ================= 1. 进页面即刻播放的圣诞八音盒引擎 =================
-let audioCtx = null;
-let isPlayingMusic = true;
-let musicTimer = null;
-let noteIndex = 0;
-
+// 八音盒音乐引擎
+let audioCtx = null, isPlayingMusic = true, musicTimer = null, noteIndex = 0;
 const xmasMelody = [
   [392, 360], [523.25, 360], [523.25, 180], [587.33, 180], [523.25, 180], [493.88, 180],
   [440, 360], [440, 360], [440, 360], [587.33, 360], [587.33, 180], [659.25, 180],
@@ -403,26 +341,15 @@ const xmasMelody = [
 function playNote(freq, dur) {
   if (!audioCtx || !isPlayingMusic || audioCtx.state !== 'running') return;
   const now = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const sub = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  const subGain = audioCtx.createGain();
-
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(freq, now);
-  sub.type = 'triangle';
-  sub.frequency.setValueAtTime(freq * 2, now);
+  const osc = audioCtx.createOscillator(), sub = audioCtx.createOscillator();
+  const gain = audioCtx.createGain(), subGain = audioCtx.createGain();
+  osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+  sub.type = 'triangle'; sub.frequency.setValueAtTime(freq * 2, now);
   subGain.gain.setValueAtTime(0.08, now);
-
   gain.gain.setValueAtTime(0.001, now);
   gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0008, now + dur / 1000 + 0.55);
-
-  osc.connect(gain);
-  sub.connect(subGain);
-  subGain.connect(gain);
-  gain.connect(audioCtx.destination);
-
+  osc.connect(gain); sub.connect(subGain); subGain.connect(gain); gain.connect(audioCtx.destination);
   osc.start(now); sub.start(now);
   osc.stop(now + dur / 1000 + 0.6); sub.stop(now + dur / 1000 + 0.6);
 }
@@ -442,32 +369,18 @@ function initAndStartAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (AC) audioCtx = new AC();
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume().then(() => scheduleNextNote());
-  } else if (audioCtx && audioCtx.state === 'running') {
-    scheduleNextNote();
-  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().then(scheduleNextNote);
+  else if (audioCtx && audioCtx.state === 'running') scheduleNextNote();
 }
 
 function toggleMusic() {
   isPlayingMusic = !isPlayingMusic;
-  const btn = document.getElementById('musicBtn');
-  const txt = document.getElementById('musicText');
-  if (isPlayingMusic) {
-    btn.classList.add('playing');
-    txt.textContent = '圣诞八音盒播放中';
-    initAndStartAudio();
-  } else {
-    btn.classList.remove('playing');
-    txt.textContent = '已关闭音乐 · 点击开启';
-    clearTimeout(musicTimer);
-  }
+  const btn = document.getElementById('musicBtn'), txt = document.getElementById('musicText');
+  if (isPlayingMusic) { btn.classList.add('playing'); txt.textContent = '圣诞八音盒播放中'; initAndStartAudio(); }
+  else { btn.classList.remove('playing'); txt.textContent = '已关闭音乐 · 点击开启'; clearTimeout(musicTimer); }
 }
 
-window.addEventListener('load', () => {
-  initAndStartAudio();
-  bgVideo.play().catch(() => {});
-});
+window.addEventListener('load', () => { initAndStartAudio(); bgVideo.play().catch(() => {}); });
 ['pointerdown', 'touchstart', 'click'].forEach(evt => {
   window.addEventListener(evt, () => {
     if (isPlayingMusic && (!audioCtx || audioCtx.state !== 'running')) initAndStartAudio();
@@ -475,16 +388,16 @@ window.addEventListener('load', () => {
   }, { passive: true });
 });
 
-// ================= 2. 明信片拆封与逐字缓缓浮现祝福语 =================
+// 明信片逻辑
 const defaultWish = '愿这个冬天的每一片雪花，都为你带来温柔与惊喜。圣诞快乐，愿你新的一年所求皆如愿，平安喜乐常相伴。';
-let typeTimer = null;
-let isCardOpened = false;
+let typeTimer = null, isCardOpened = false;
 
 function refreshCardPreview() {
   const name = document.getElementById('toName').value.trim();
   const titleText = name ? `To ${name}` : 'To 特别的你';
   document.getElementById('envTitle').textContent = `${titleText} · 圣诞限定明信片`;
   document.getElementById('pcTo').textContent = titleText;
+  document.title = `${titleText} · 圣诞限定明信片`;
   if (isCardOpened) replayTypewriter();
 }
 
@@ -499,49 +412,40 @@ function openPostcard() {
 function replayTypewriter() {
   clearInterval(typeTimer);
   const fullText = document.getElementById('wishBody').value.trim() || defaultWish;
-  const targetEl = document.getElementById('typedText');
-  const cursorEl = document.getElementById('typeCursor');
-  targetEl.textContent = '';
-  cursorEl.style.display = 'inline-block';
-
+  const targetEl = document.getElementById('typedText'), cursorEl = document.getElementById('typeCursor');
+  targetEl.textContent = ''; cursorEl.style.display = 'inline-block';
   let idx = 0;
   typeTimer = setInterval(() => {
-    if (idx < fullText.length) {
-      targetEl.textContent += fullText.charAt(idx);
-      idx++;
-    } else {
-      clearInterval(typeTimer);
-      setTimeout(() => { cursorEl.style.display = 'none'; }, 1500);
-    }
+    if (idx < fullText.length) { targetEl.textContent += fullText.charAt(idx); idx++; }
+    else { clearInterval(typeTimer); setTimeout(() => { cursorEl.style.display = 'none'; }, 1500); }
   }, 85);
 }
 
-// ================= 3. 工作台与微信分享短链 =================
 function toggleWorkbench(show) {
-  document.getElementById('workbench').classList.toggle('hidden', !show);
+  document.getElementById('workbench').classList.toggle('active', show);
 }
 
 function generateWechatLink() {
-  if (window.location.protocol === 'file:') {
-    document.getElementById('localWarn').style.display = 'block';
-    return;
-  }
   const url = new URL(window.location.origin + window.location.pathname);
   const name = document.getElementById('toName').value.trim();
   const body = document.getElementById('wishBody').value.trim();
   if (name) url.searchParams.set('to', name);
   if (body) url.searchParams.set('msg', body);
   navigator.clipboard?.writeText(url.toString());
-  document.getElementById('wxOverlay').classList.add('show');
+  alert('专属链接已复制！\n\n发成贺卡步骤：\n1. 先发到微信「文件传输助手」并点开；\n2. 点右上角「···」转发给好友，即可生成带封面图的微信卡片！');
+  toggleWorkbench(false);
 }
 
 const qp = new URLSearchParams(window.location.search);
-if (qp.get('to') || qp.get('msg')) {
-  if (qp.get('to')) document.getElementById('toName').value = qp.get('to');
-  if (qp.get('msg')) document.getElementById('wishBody').value = qp.get('msg');
-  refreshCardPreview();
-  toggleWorkbench(false);
-  setTimeout(openPostcard, 1200);
+if (qp.get('to')) document.getElementById('toName').value = qp.get('to');
+if (qp.get('msg')) document.getElementById('wishBody').value = qp.get('msg');
+refreshCardPreview();
+
+// 默认永远不显示右侧编辑面板；只有 URL 带 ?edit=1 时才主动打开
+if (qp.get('edit') === '1') {
+  toggleWorkbench(true);
+} else if (qp.get('to') || qp.get('msg')) {
+  setTimeout(openPostcard, 1100);
 }
 </script>
 </body>
