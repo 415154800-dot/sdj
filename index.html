@@ -13,7 +13,7 @@
 <style>
   :root {
     --bg: #070a12;
-    --glass: rgba(14, 17, 26, 0.85);
+    --glass: rgba(14, 17, 26, 0.88);
     --border: rgba(253, 230, 138, 0.35);
     --gold: #d97706;
     --amber: #f59e0b;
@@ -31,7 +31,7 @@
     user-select: none;
   }
 
-  /* 全屏高清视频舞台 */
+  /* ================= 1. 全屏高清视频 & 封面图背景舞台 ================= */
   .media-stage {
     position: fixed;
     inset: 0;
@@ -45,7 +45,6 @@
     display: block;
     filter: contrast(1.04) saturate(1.06);
   }
-  /* 禁用浏览器默认的视频画中画悬浮图标 */
   video::-webkit-media-controls { display: none !important; }
 
   .vignette {
@@ -56,7 +55,7 @@
     background: linear-gradient(180deg, rgba(4, 6, 12, 0.35) 0%, transparent 18%, transparent 78%, rgba(4, 6, 12, 0.52) 100%);
   }
 
-  /* 左上角黑胶唱片圣诞音乐开关 */
+  /* ================= 2. 左上角黑胶唱片圣诞音乐开关 ================= */
   .music-disc {
     position: fixed; top: 18px; left: 18px; z-index: 45;
     display: flex; align-items: center; gap: 9px;
@@ -79,7 +78,7 @@
   @keyframes spinDisc { to { transform: rotate(360deg); } }
   .music-label { font-size: 11.5px; color: var(--champagne); font-weight: 600; letter-spacing: 0.5px; }
 
-  /* 顶部杂志风标题 */
+  /* ================= 3. 顶部杂志风标题 ================= */
   .editorial-header {
     position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
     z-index: 20; text-align: center; pointer-events: none; width: 88vw;
@@ -99,12 +98,12 @@
     filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.9));
   }
 
-  /* 创作者定制弹窗（默认彻底隐藏！仅在网址加 ?edit=1 时出现） */
+  /* ================= 4. 创作者定制弹窗（默认彻底隐藏，点“定制转发”才弹出） ================= */
   .workbench {
     display: none;
     position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
     z-index: 80;
-    width: 330px; max-width: calc(100vw - 36px);
+    width: 340px; max-width: calc(100vw - 32px);
     background: var(--glass);
     backdrop-filter: blur(26px) saturate(180%);
     -webkit-backdrop-filter: blur(26px) saturate(180%);
@@ -134,14 +133,20 @@
     border-radius: 10px; padding: 8px 11px; color: #fff; font-size: 12.5px;
     outline: none; font-family: inherit;
   }
-  .btn-wx {
+  .btn-qr {
     width: 100%; padding: 11px; border-radius: 12px; border: none;
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #09070d; font-weight: 700; font-size: 13px; cursor: pointer;
+    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35);
+    margin-bottom: 8px;
+  }
+  .btn-link {
+    width: 100%; padding: 9px; border-radius: 12px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    color: #e2e8f0; font-weight: 600; font-size: 12px; cursor: pointer;
   }
 
-  /* 高定立体圣诞明信片贺卡 */
+  /* ================= 5. 高定立体圣诞明信片贺卡 ================= */
   .postcard-stage {
     position: fixed;
     bottom: 24px;
@@ -250,15 +255,42 @@
     background: rgba(180, 83, 9, 0.12); border: 1px solid rgba(180, 83, 9, 0.35);
     color: #7c2d12; padding: 4px 10px; border-radius: 99px; font-size: 11px; cursor: pointer;
   }
+
+  /* ================= 6. 专属扫码海报弹窗（长按直接发微信好友） ================= */
+  .qr-modal {
+    position: fixed; inset: 0; z-index: 95;
+    background: rgba(3, 5, 10, 0.9); backdrop-filter: blur(12px);
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+  }
+  .qr-modal.show { display: flex; }
+  .qr-poster-img {
+    max-width: 320px; width: 84vw; border-radius: 18px;
+    border: 1.5px solid rgba(253, 230, 138, 0.55);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+  }
+  .qr-tip {
+    margin-top: 14px; color: var(--champagne); font-size: 13px; text-align: center; line-height: 1.6;
+  }
+  .qr-close {
+    margin-top: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 7px 22px; border-radius: 99px; font-size: 12px; cursor: pointer;
+  }
 </style>
 </head>
 <body>
 
+<div style="display:none;"><img src="./bg.jpg" alt="cover" /></div>
+
+<!-- 全屏视频舞台（兼容微信 X5 内核与 iOS 自动播放） -->
 <div class="media-stage" id="mediaStage">
-  <video class="bg-video" id="bgVideo" src="./bg.mp4" poster="./bg.jpg" autoplay loop muted playsinline webkit-playsinline disablePictureInPicture></video>
+  <video class="bg-video" id="bgVideo" src="./bg.mp4" poster="./bg.jpg"
+    autoplay loop muted playsinline webkit-playsinline
+    x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false"
+    preload="auto" disablePictureInPicture></video>
 </div>
 <div class="vignette"></div>
 
+<!-- 左上角黑胶唱片八音盒音乐开关 -->
 <div class="music-disc playing" id="musicBtn" onclick="toggleMusic()">
   <div class="disc-icon">♫</div>
   <span class="music-label" id="musicText">圣诞八音盒播放中</span>
@@ -269,7 +301,7 @@
   <div class="ed-title">Merry Christmas</div>
 </div>
 
-<!-- 定制明信片弹窗（默认彻底隐藏，点“写一张给朋友”或加 ?edit=1 才弹出） -->
+<!-- 定制明信片弹窗（默认隐藏，点击“定制转发”才打开） -->
 <aside class="workbench" id="workbench">
   <div class="wb-top">
     <div class="wb-brand"><span class="wb-dot"></span><span>定制专属圣诞明信片</span></div>
@@ -286,9 +318,11 @@
     <textarea class="inp-control" id="wishBody" rows="3" oninput="refreshCardPreview()">愿这个冬天的每一片雪花，都为你带来温柔与惊喜。圣诞快乐，愿你新的一年所求皆如愿，平安喜乐常相伴。</textarea>
   </div>
 
-  <button class="btn-wx" onclick="generateWechatLink()">复制专属链接发给好友</button>
+  <button class="btn-qr" onclick="createQrPoster()">✨ 生成专属扫码贺卡海报图</button>
+  <button class="btn-link" onclick="copyPlainLink()">仅复制网址链接</button>
 </aside>
 
+<!-- 底部立体圣诞明信片 -->
 <div class="postcard-stage">
   <div class="envelope-cover" id="envCover" onclick="openPostcard()">
     <div class="env-left">
@@ -318,17 +352,32 @@
       <span>✦ 圣诞星光常伴左右</span>
       <div class="pc-btns">
         <button class="pc-reopen" onclick="replayTypewriter()">重播 ↻</button>
-        <button class="pc-reopen" onclick="toggleWorkbench(true)">我也写一张 ✎</button>
+        <button class="pc-reopen" onclick="toggleWorkbench(true)">定制转发 ✎</button>
       </div>
     </div>
   </div>
 </div>
 
-<script>
-const bgVideo = document.getElementById('bgVideo');
-bgVideo.addEventListener('error', () => { bgVideo.style.display = 'none'; });
+<!-- 合成后的高定二维码海报弹窗 -->
+<div class="qr-modal" id="qrModal" onclick="this.classList.remove('show')">
+  <img class="qr-poster-img" id="qrPosterImg" alt="专属圣诞扫码明信片" onclick="event.stopPropagation()" />
+  <div class="qr-tip">👆 <b>长按上方海报保存到相册 / 直接转发给微信好友</b><br>好友微信长按识别二维码，即可开启全屏动态圣诞贺卡</div>
+  <button class="qr-close" onclick="document.getElementById('qrModal').classList.remove('show')">返回贺卡</button>
+</div>
 
-// 八音盒音乐引擎
+<script>
+// ================= 1. 手机端视频强力唤醒（兼容微信 X5 内核与 iOS Safari） =================
+const bgVideo = document.getElementById('bgVideo');
+function forcePlayVideo() {
+  if (bgVideo && bgVideo.paused) {
+    bgVideo.muted = true;
+    bgVideo.play().catch(() => {});
+  }
+}
+document.addEventListener('WeixinJSBridgeReady', forcePlayVideo, false);
+window.addEventListener('load', forcePlayVideo);
+
+// ================= 2. 圣诞八音盒音乐引擎 =================
 let audioCtx = null, isPlayingMusic = true, musicTimer = null, noteIndex = 0;
 const xmasMelody = [
   [392, 360], [523.25, 360], [523.25, 180], [587.33, 180], [523.25, 180], [493.88, 180],
@@ -380,15 +429,15 @@ function toggleMusic() {
   else { btn.classList.remove('playing'); txt.textContent = '已关闭音乐 · 点击开启'; clearTimeout(musicTimer); }
 }
 
-window.addEventListener('load', () => { initAndStartAudio(); bgVideo.play().catch(() => {}); });
+window.addEventListener('load', initAndStartAudio);
 ['pointerdown', 'touchstart', 'click'].forEach(evt => {
   window.addEventListener(evt, () => {
     if (isPlayingMusic && (!audioCtx || audioCtx.state !== 'running')) initAndStartAudio();
-    if (bgVideo.paused) bgVideo.play().catch(() => {});
+    forcePlayVideo();
   }, { passive: true });
 });
 
-// 明信片逻辑
+// ================= 3. 明信片拆封与逐字祝福语 =================
 const defaultWish = '愿这个冬天的每一片雪花，都为你带来温柔与惊喜。圣诞快乐，愿你新的一年所求皆如愿，平安喜乐常相伴。';
 let typeTimer = null, isCardOpened = false;
 
@@ -404,6 +453,7 @@ function refreshCardPreview() {
 function openPostcard() {
   isCardOpened = true;
   initAndStartAudio();
+  forcePlayVideo();
   document.getElementById('envCover').classList.add('opened');
   document.getElementById('postcardOpen').classList.add('show');
   replayTypewriter();
@@ -425,15 +475,100 @@ function toggleWorkbench(show) {
   document.getElementById('workbench').classList.toggle('active', show);
 }
 
-function generateWechatLink() {
+function buildShareUrl() {
   const url = new URL(window.location.origin + window.location.pathname);
   const name = document.getElementById('toName').value.trim();
   const body = document.getElementById('wishBody').value.trim();
   if (name) url.searchParams.set('to', name);
   if (body) url.searchParams.set('msg', body);
-  navigator.clipboard?.writeText(url.toString());
-  alert('专属链接已复制！\n\n发成贺卡步骤：\n1. 先发到微信「文件传输助手」并点开；\n2. 点右上角「···」转发给好友，即可生成带封面图的微信卡片！');
-  toggleWorkbench(false);
+  return url.toString();
+}
+
+function copyPlainLink() {
+  navigator.clipboard?.writeText(buildShareUrl());
+  alert('专属链接已复制！');
+}
+
+// ================= 4. 一键合成「极光圣诞封面 + 专属二维码」高清海报 =================
+function createQrPoster() {
+  const shareUrl = buildShareUrl();
+  const name = document.getElementById('toName').value.trim() || '特别的你';
+
+  const qrImg = new Image();
+  qrImg.crossOrigin = 'anonymous';
+  qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=10&color=1e1b18&bgcolor=faf6ee&data=${encodeURIComponent(shareUrl)}`;
+
+  const coverImg = new Image();
+  coverImg.crossOrigin = 'anonymous';
+  coverImg.src = './bg.jpg';
+
+  let loaded = 0;
+  function tryRenderPoster() {
+    loaded++;
+    if (loaded < 2) return;
+
+    const c = document.createElement('canvas');
+    c.width = 750;
+    c.height = 1120;
+    const g = c.getContext('2d');
+
+    const bgG = g.createLinearGradient(0, 0, 0, 1120);
+    bgG.addColorStop(0, '#090d16');
+    bgG.addColorStop(1, '#121827');
+    g.fillStyle = bgG;
+    g.fillRect(0, 0, 750, 1120);
+
+    if (coverImg.width > 0) {
+      const sW = coverImg.height * (750 / 560);
+      const sx = Math.max(0, (coverImg.width - sW) / 2);
+      g.drawImage(coverImg, sx, 0, sW, coverImg.height, 0, 0, 750, 560);
+    }
+
+    const fadeG = g.createLinearGradient(0, 380, 0, 565);
+    fadeG.addColorStop(0, 'rgba(9,13,22,0)');
+    fadeG.addColorStop(1, '#090d16');
+    g.fillStyle = fadeG;
+    g.fillRect(0, 380, 750, 185);
+
+    g.strokeStyle = 'rgba(253, 230, 138, 0.45)';
+    g.lineWidth = 2;
+    g.strokeRect(26, 26, 698, 1068);
+
+    g.fillStyle = '#fde68a';
+    g.font = 'bold 20px Georgia, serif';
+    g.textAlign = 'center';
+    g.fillText('MERRY CHRISTMAS · WINTER EDITION', 375, 615);
+
+    g.fillStyle = '#ffffff';
+    g.font = 'bold 42px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(`To ${name}`, 375, 678);
+
+    g.fillStyle = '#cbd5e1';
+    g.font = '24px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('为你准备了一份会下雪的圣诞限定明信片', 375, 726);
+
+    g.fillStyle = '#faf6ee';
+    g.beginPath();
+    g.roundRect(245, 765, 260, 260, 20);
+    g.fill();
+
+    if (qrImg.width > 0) {
+      g.drawImage(qrImg, 260, 780, 230, 230);
+    }
+
+    g.fillStyle = '#fde68a';
+    g.font = '20px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('微信长按识别二维码 · 拆开你的冬日祝福 ❄', 375, 1065);
+
+    document.getElementById('qrPosterImg').src = c.toDataURL('image/png');
+    toggleWorkbench(false);
+    document.getElementById('qrModal').classList.add('show');
+  }
+
+  qrImg.onload = tryRenderPoster;
+  qrImg.onerror = tryRenderPoster;
+  coverImg.onload = tryRenderPoster;
+  coverImg.onerror = tryRenderPoster;
 }
 
 const qp = new URLSearchParams(window.location.search);
@@ -441,7 +576,6 @@ if (qp.get('to')) document.getElementById('toName').value = qp.get('to');
 if (qp.get('msg')) document.getElementById('wishBody').value = qp.get('msg');
 refreshCardPreview();
 
-// 默认永远不显示右侧编辑面板；只有 URL 带 ?edit=1 时才主动打开
 if (qp.get('edit') === '1') {
   toggleWorkbench(true);
 } else if (qp.get('to') || qp.get('msg')) {
