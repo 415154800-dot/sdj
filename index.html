@@ -25,21 +25,20 @@
     user-select: none;
   }
 
-  /* ================= 1. 全屏视频舞台（微放大裁切掉右下角水印，且完整露出圣诞老人） ================= */
+  /* ================= 1. 全屏视频舞台（裁切右下角水印，完整露出圣诞老人与驯鹿） ================= */
   .media-stage {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
-    background: #070a12 url('./bg.jpg') center 35% / cover no-repeat;
+    background: #070a12 url('./bg.jpg') center 32% / cover no-repeat;
   }
   .bg-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 35%;
-    /* 放大 1.09 倍并将重心略上移，直接把右下角“即梦AI”水印裁出画面外 */
-    transform: scale(1.09) translateY(-2%);
+    object-position: center 32%;
+    transform: scale(1.1) translateY(-2%);
     display: block;
     filter: contrast(1.04) saturate(1.06);
   }
@@ -50,7 +49,7 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(4, 6, 12, 0.42) 0%, transparent 22%, transparent 72%, rgba(4, 6, 12, 0.65) 100%);
+    background: linear-gradient(180deg, rgba(4, 6, 12, 0.42) 0%, transparent 22%, transparent 74%, rgba(4, 6, 12, 0.68) 100%);
   }
 
   /* ================= 2. 左上角黑胶唱片圣诞音乐开关 ================= */
@@ -76,10 +75,10 @@
   @keyframes spinDisc { to { transform: rotate(360deg); } }
   .music-label { font-size: 11px; color: var(--champagne); font-weight: 600; letter-spacing: 0.4px; }
 
-  /* ================= 3. 顶部杂志风标题（避开左上角音乐按钮，绝不重叠） ================= */
+  /* ================= 3. 顶部杂志风标题 ================= */
   .editorial-header {
     position: fixed;
-    top: 56px;
+    top: 54px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 20;
@@ -153,25 +152,25 @@
     color: #e2e8f0; font-weight: 600; font-size: 12px; cursor: pointer;
   }
 
-  /* ================= 5. 底部立体圣诞明信片（沉底布局，完整露出圣诞老人与驯鹿） ================= */
+  /* ================= 5. 沉底圣诞明信片（完全放在雪地空白区，绝不遮挡驯鹿与圣诞老人） ================= */
   .postcard-stage {
     position: fixed;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 30;
-    width: 92vw;
+    width: 93vw;
     max-width: 440px;
     perspective: 1400px;
   }
   .envelope-cover {
     background: linear-gradient(145deg, rgba(250, 246, 238, 0.94), rgba(238, 229, 212, 0.92));
     backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(217, 119, 6, 0.55);
-    border-radius: 16px;
-    padding: 13px 18px;
+    border: 1.5px solid rgba(217, 119, 6, 0.6);
+    border-radius: 15px;
+    padding: 11px 16px;
     color: var(--ink);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 0 0 3px rgba(217, 119, 6, 0.15);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.8), inset 0 0 0 3px rgba(217, 119, 6, 0.15);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -185,16 +184,16 @@
     position: absolute;
     inset: 0;
   }
-  .env-left h3 { font-family: "Georgia", "PingFang SC", serif; font-size: 15px; color: #7c2d12; margin-bottom: 2px; }
-  .env-left p { font-size: 11px; color: #78350f; opacity: 0.88; }
+  .env-left h3 { font-family: "Georgia", "PingFang SC", serif; font-size: 14.5px; color: #7c2d12; margin-bottom: 2px; }
+  .env-left p { font-size: 10.5px; color: #78350f; opacity: 0.88; }
 
   .wax-seal {
-    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
     background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 70%, #450a0a);
     border: 2px solid #fca5a5;
-    box-shadow: 0 6px 18px rgba(153, 27, 27, 0.55), inset 0 2px 5px rgba(255,255,255,0.45);
+    box-shadow: 0 5px 15px rgba(153, 27, 27, 0.55), inset 0 2px 4px rgba(255,255,255,0.45);
     display: grid; place-items: center;
-    color: #fde68a; font-family: "Georgia", serif; font-size: 17px; font-weight: bold;
+    color: #fde68a; font-family: "Georgia", serif; font-size: 16px; font-weight: bold;
     animation: sealPulse 2.2s ease-in-out infinite;
   }
   @keyframes sealPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
@@ -202,13 +201,13 @@
   .postcard-open {
     background:
       radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 55%),
-      linear-gradient(165deg, rgba(252, 249, 242, 0.95), rgba(243, 235, 220, 0.93));
+      linear-gradient(165deg, rgba(252, 249, 242, 0.96), rgba(243, 235, 220, 0.94));
     backdrop-filter: blur(18px);
-    border: 1.5px solid rgba(217, 119, 6, 0.6);
+    border: 1.5px solid rgba(217, 119, 6, 0.65);
     border-radius: 18px;
-    padding: 16px 20px 14px;
+    padding: 14px 18px 12px;
     color: var(--ink);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 0 0 4px rgba(217, 119, 6, 0.14);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), inset 0 0 0 4px rgba(217, 119, 6, 0.14);
     opacity: 0;
     transform: rotateX(-18deg) translateY(24px) scale(0.94);
     pointer-events: none;
@@ -222,27 +221,27 @@
   .pc-top-row {
     display: flex; align-items: flex-start; justify-content: space-between;
     border-bottom: 1px dashed rgba(120, 53, 15, 0.25);
-    padding-bottom: 8px; margin-bottom: 10px;
+    padding-bottom: 7px; margin-bottom: 8px;
   }
-  .pc-to { font-family: "Georgia", "PingFang SC", serif; font-size: 17px; font-weight: 700; color: #7c2d12; }
-  .pc-date { font-size: 9.5px; letter-spacing: 1.8px; color: #92400e; margin-top: 2px; }
-  .pc-stamp-box { display: flex; align-items: center; gap: 6px; }
+  .pc-to { font-family: "Georgia", "PingFang SC", serif; font-size: 16px; font-weight: 700; color: #7c2d12; }
+  .pc-date { font-size: 9px; letter-spacing: 1.6px; color: #92400e; margin-top: 2px; }
+  .pc-stamp-box { display: flex; align-items: center; gap: 5px; }
   .postmark {
-    font-size: 8px; color: #92400e; border: 1px solid rgba(146, 64, 14, 0.45);
-    border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center;
-    text-align: center; line-height: 1.1; transform: rotate(-14deg); opacity: 0.75;
+    font-size: 7.5px; color: #92400e; border: 1px solid rgba(146, 64, 14, 0.45);
+    border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center;
+    text-align: center; line-height: 1.05; transform: rotate(-14deg); opacity: 0.75;
   }
   .stamp {
-    width: 36px; height: 42px; background: #991b1b;
-    border: 2px dashed #fde68a; border-radius: 4px;
+    width: 32px; height: 38px; background: #991b1b;
+    border: 1.5px dashed #fde68a; border-radius: 4px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #fde68a; font-size: 14px; box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    color: #fde68a; font-size: 13px; box-shadow: 0 3px 8px rgba(0,0,0,0.2);
   }
-  .stamp span { font-size: 7px; letter-spacing: 1px; margin-top: 1px; }
+  .stamp span { font-size: 6.5px; letter-spacing: 1px; margin-top: 1px; }
 
   .pc-message {
-    font-size: 13.5px; line-height: 1.75; color: #29221c;
-    min-height: 58px; letter-spacing: 0.4px; font-weight: 500;
+    font-size: 13px; line-height: 1.7; color: #29221c;
+    min-height: 50px; letter-spacing: 0.3px; font-weight: 500;
   }
   .cursor-blink {
     display: inline-block; width: 2px; height: 13px; background: #b45309;
@@ -251,10 +250,10 @@
   @keyframes blinkCur { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
 
   .pc-footer {
-    margin-top: 10px; padding-top: 8px;
+    margin-top: 8px; padding-top: 7px;
     border-top: 1px solid rgba(120, 53, 15, 0.14);
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 10.5px; color: #92400e;
+    font-size: 10px; color: #92400e;
   }
   .pc-btns { display: flex; gap: 6px; }
   .pc-reopen {
@@ -262,24 +261,24 @@
     color: #7c2d12; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; cursor: pointer;
   }
 
-  /* ================= 6. 专属扫码海报弹窗 ================= */
+  /* ================= 6. 高定实体明信片扫码海报弹窗 ================= */
   .qr-modal {
     position: fixed; inset: 0; z-index: 95;
     background: rgba(3, 5, 10, 0.92); backdrop-filter: blur(12px);
-    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
   }
   .qr-modal.show { display: flex; }
   .qr-poster-img {
-    max-width: 320px; width: 84vw; border-radius: 18px;
-    border: 1.5px solid rgba(253, 230, 138, 0.55);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+    max-width: 330px; width: 85vw; max-height: 76vh; object-fit: contain; border-radius: 18px;
+    border: 1.5px solid rgba(253, 230, 138, 0.6);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.92);
   }
   .qr-tip {
-    margin-top: 14px; color: var(--champagne); font-size: 13px; text-align: center; line-height: 1.6;
+    margin-top: 12px; color: var(--champagne); font-size: 12.5px; text-align: center; line-height: 1.55;
   }
   .qr-close {
-    margin-top: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-    color: #fff; padding: 7px 22px; border-radius: 99px; font-size: 12px; cursor: pointer;
+    margin-top: 10px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; padding: 6px 20px; border-radius: 99px; font-size: 12px; cursor: pointer;
   }
 </style>
 </head>
@@ -321,7 +320,7 @@
     <textarea class="inp-control" id="wishBody" rows="3" oninput="refreshCardPreview()">愿这个冬天的每一片雪花，都为你带来温柔与惊喜。圣诞快乐，愿你新的一年所求皆如愿，平安喜乐常相伴。</textarea>
   </div>
 
-  <button class="btn-qr" onclick="createQrPoster()">✨ 生成专属扫码贺卡海报图</button>
+  <button class="btn-qr" onclick="createQrPoster()">✨ 生成专属明信片扫码海报</button>
   <button class="btn-link" onclick="copyPlainLink()">仅复制网址链接</button>
 </aside>
 
@@ -362,12 +361,12 @@
 
 <div class="qr-modal" id="qrModal" onclick="this.classList.remove('show')">
   <img class="qr-poster-img" id="qrPosterImg" alt="专属圣诞扫码明信片" onclick="event.stopPropagation()" />
-  <div class="qr-tip">👆 <b>长按上方海报保存到相册 / 直接转发给微信好友</b><br>好友微信长按识别二维码，即可开启全屏动态圣诞贺卡</div>
+  <div class="qr-tip">👆 <b>长按上方明信片海报保存 / 转发给微信好友</b><br>微信长按识别右下角邮票二维码，拆开你的冬日动态明信片</div>
   <button class="qr-close" onclick="document.getElementById('qrModal').classList.remove('show')">返回贺卡</button>
 </div>
 
 <script>
-// ================= 1. 视频强力唤醒 =================
+// ================= 1. 视频唤醒 =================
 const bgVideo = document.getElementById('bgVideo');
 function forcePlayVideo() {
   if (bgVideo && bgVideo.paused) {
@@ -378,13 +377,8 @@ function forcePlayVideo() {
 document.addEventListener('WeixinJSBridgeReady', forcePlayVideo, false);
 window.addEventListener('load', forcePlayVideo);
 
-// ================= 2. 圣诞八音盒音乐引擎（解决手机微信二维码打开静音问题） =================
-let audioCtx = null;
-let isPlayingMusic = true;
-let isLoopRunning = false;
-let musicTimer = null;
-let noteIndex = 0;
-
+// ================= 2. 圣诞八音盒音乐引擎 =================
+let audioCtx = null, isPlayingMusic = true, isLoopRunning = false, musicTimer = null, noteIndex = 0;
 const xmasMelody = [
   [392, 360], [523.25, 360], [523.25, 180], [587.33, 180], [523.25, 180], [493.88, 180],
   [440, 360], [440, 360], [440, 360], [587.33, 360], [587.33, 180], [659.25, 180],
@@ -426,17 +420,12 @@ function unlockAndPlayAudio() {
     if (AC) audioCtx = new AC();
   }
   if (!audioCtx) return;
-
   const onReady = () => {
     document.getElementById('musicText').textContent = '圣诞八音盒播放中';
     if (!isLoopRunning) scheduleNextNote();
   };
-
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume().then(onReady).catch(() => {});
-  } else if (audioCtx.state === 'running') {
-    onReady();
-  }
+  if (audioCtx.state === 'suspended') audioCtx.resume().then(onReady).catch(() => {});
+  else if (audioCtx.state === 'running') onReady();
 }
 
 function toggleMusic(fromUserClick) {
@@ -448,25 +437,14 @@ function toggleMusic(fromUserClick) {
   }
   isPlayingMusic = !isPlayingMusic;
   const btn = document.getElementById('musicBtn'), txt = document.getElementById('musicText');
-  if (isPlayingMusic) {
-    btn.classList.add('playing');
-    txt.textContent = '圣诞八音盒播放中';
-    unlockAndPlayAudio();
-  } else {
-    btn.classList.remove('playing');
-    txt.textContent = '已静音 · 点击开启';
-    clearTimeout(musicTimer);
-    isLoopRunning = false;
-  }
+  if (isPlayingMusic) { btn.classList.add('playing'); txt.textContent = '圣诞八音盒播放中'; unlockAndPlayAudio(); }
+  else { btn.classList.remove('playing'); txt.textContent = '已静音 · 点击开启'; clearTimeout(musicTimer); isLoopRunning = false; }
 }
 
 document.addEventListener('WeixinJSBridgeReady', unlockAndPlayAudio, false);
 window.addEventListener('load', unlockAndPlayAudio);
 ['pointerdown', 'touchstart', 'touchend', 'click'].forEach(evt => {
-  window.addEventListener(evt, () => {
-    unlockAndPlayAudio();
-    forcePlayVideo();
-  }, { passive: true });
+  window.addEventListener(evt, () => { unlockAndPlayAudio(); forcePlayVideo(); }, { passive: true });
 });
 
 // ================= 3. 明信片交互逻辑 =================
@@ -521,14 +499,15 @@ function copyPlainLink() {
   alert('专属链接已复制！');
 }
 
-// ================= 4. 一键合成专属扫码海报 =================
+// ================= 4. 全幅无割裂 · 实体火漆明信片票根海报生成器 =================
 function createQrPoster() {
   const shareUrl = buildShareUrl();
   const name = document.getElementById('toName').value.trim() || '特别的你';
+  const wishText = document.getElementById('wishBody').value.trim() || defaultWish;
 
   const qrImg = new Image();
   qrImg.crossOrigin = 'anonymous';
-  qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=10&color=1e1b18&bgcolor=faf6ee&data=${encodeURIComponent(shareUrl)}`;
+  qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&color=29221c&bgcolor=faf6ee&data=${encodeURIComponent(shareUrl)}`;
 
   const coverImg = new Image();
   coverImg.crossOrigin = 'anonymous';
@@ -539,58 +518,171 @@ function createQrPoster() {
     loaded++;
     if (loaded < 2) return;
 
+    const W = 750, H = 1180;
     const c = document.createElement('canvas');
-    c.width = 750;
-    c.height = 1120;
+    c.width = W; c.height = H;
     const g = c.getContext('2d');
 
-    const bgG = g.createLinearGradient(0, 0, 0, 1120);
-    bgG.addColorStop(0, '#090d16');
-    bgG.addColorStop(1, '#121827');
-    g.fillStyle = bgG;
-    g.fillRect(0, 0, 750, 1120);
-
+    // 1. 全幅背景无缝铺满整张海报（彻底消除上下割裂感）
+    g.fillStyle = '#070b14';
+    g.fillRect(0, 0, W, H);
     if (coverImg.width > 0) {
-      const sW = coverImg.height * (750 / 560);
-      const sx = Math.max(0, (coverImg.width - sW) / 2);
-      g.drawImage(coverImg, sx, 0, sW, coverImg.height, 0, 0, 750, 560);
+      const scale = Math.max(W / coverImg.width, H / coverImg.height);
+      const dw = coverImg.width * scale;
+      const dh = coverImg.height * scale;
+      const dx = (W - dw) / 2;
+      const dy = (H - dh) * 0.25;
+      g.drawImage(coverImg, dx, dy, dw, dh);
     }
 
-    const fadeG = g.createLinearGradient(0, 380, 0, 565);
-    fadeG.addColorStop(0, 'rgba(9,13,22,0)');
-    fadeG.addColorStop(1, '#090d16');
-    g.fillStyle = fadeG;
-    g.fillRect(0, 380, 750, 185);
+    // 2. 顶部极光暗角与底部暖金暗夜柔光渐隐（保证文字清晰同时画面通透完整）
+    const topV = g.createLinearGradient(0, 0, 0, 260);
+    topV.addColorStop(0, 'rgba(5, 8, 16, 0.72)');
+    topV.addColorStop(1, 'rgba(5, 8, 16, 0)');
+    g.fillStyle = topV;
+    g.fillRect(0, 0, W, 260);
 
-    g.strokeStyle = 'rgba(253, 230, 138, 0.45)';
+    const botV = g.createLinearGradient(0, 520, 0, H);
+    botV.addColorStop(0, 'rgba(7, 11, 20, 0)');
+    botV.addColorStop(0.45, 'rgba(7, 11, 20, 0.65)');
+    botV.addColorStop(1, 'rgba(7, 11, 20, 0.94)');
+    g.fillStyle = botV;
+    g.fillRect(0, 520, W, H - 520);
+
+    // 3. 漫天柔和雪花光点装饰（增强雪夜氛围）
+    for (let i = 0; i < 65; i++) {
+      const sx = (i * 137) % W;
+      const sy = (i * 251) % H;
+      const sr = (i % 3) + 1.2;
+      g.fillStyle = `rgba(255, 250, 235, ${0.25 + (i % 5) * 0.12})`;
+      g.beginPath();
+      g.arc(sx, sy, sr, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 4. 烫金外框与顶部杂志级英文主标题
+    g.strokeStyle = 'rgba(253, 230, 138, 0.52)';
     g.lineWidth = 2;
-    g.strokeRect(26, 26, 698, 1068);
+    g.strokeRect(24, 24, W - 48, H - 48);
 
-    g.fillStyle = '#fde68a';
-    g.font = 'bold 20px Georgia, serif';
     g.textAlign = 'center';
-    g.fillText('MERRY CHRISTMAS · WINTER EDITION', 375, 615);
+    g.fillStyle = '#fde68a';
+    g.font = '600 18px Georgia, serif';
+    g.fillText('A DREAMY WINTER EDITION · DEC 25', W / 2, 82);
 
     g.fillStyle = '#ffffff';
-    g.font = 'bold 42px "PingFang SC", "Microsoft YaHei", sans-serif';
-    g.fillText(`To ${name}`, 375, 678);
+    g.font = 'bold 54px Georgia, serif';
+    g.shadowColor = 'rgba(0,0,0,0.75)';
+    g.shadowBlur = 16;
+    g.fillText('Merry Christmas', W / 2, 144);
+    g.shadowBlur = 0;
 
-    g.fillStyle = '#cbd5e1';
-    g.font = '24px "PingFang SC", "Microsoft YaHei", sans-serif';
-    g.fillText('为你准备了一份会下雪的圣诞限定明信片', 375, 726);
+    // 5. 核心亮点：实体高定「米白烫金圣诞明信片票根」卡片（y: 675 -> 1090）
+    const cardX = 46, cardY = 675, cardW = W - 92, cardH = 415;
 
-    g.fillStyle = '#faf6ee';
+    // 卡片投影与米白纸质底色
+    g.save();
+    g.shadowColor = 'rgba(0, 0, 0, 0.78)';
+    g.shadowBlur = 32;
+    g.shadowOffsetY = 14;
+    const paperG = g.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+    paperG.addColorStop(0, '#fcf9f2');
+    paperG.addColorStop(1, '#f2e8d5');
+    g.fillStyle = paperG;
     g.beginPath();
-    g.roundRect(245, 765, 260, 260, 20);
+    g.roundRect(cardX, cardY, cardW, cardH, 24);
     g.fill();
+    g.restore();
+
+    // 明信片内嵌烫金双边框
+    g.strokeStyle = 'rgba(180, 83, 9, 0.42)';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.roundRect(cardX + 12, cardY + 12, cardW - 24, cardH - 24, 16);
+    g.stroke();
+
+    // 顶部角标：专属限定明信片标签
+    g.fillStyle = '#991b1b';
+    g.beginPath();
+    g.roundRect(cardX + 32, cardY + 30, 195, 32, 8);
+    g.fill();
+    g.fillStyle = '#fde68a';
+    g.font = 'bold 15px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.textAlign = 'center';
+    g.fillText('✦ 圣诞限定 · 专属明信片', cardX + 32 + 97.5, cardY + 51);
+
+    // 右上角北极圣诞邮戳圆章
+    g.save();
+    g.translate(cardX + cardW - 72, cardY + 62);
+    g.rotate(-0.22);
+    g.strokeStyle = 'rgba(153, 27, 27, 0.55)';
+    g.lineWidth = 1.5;
+    g.beginPath(); g.arc(0, 0, 32, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#991b1b';
+    g.font = 'bold 10px Georgia, serif';
+    g.fillText('NORTH POLE', 0, -4);
+    g.fillText('DEC · 25', 0, 10);
+    g.restore();
+
+    // 左侧收件人称呼：To 某某
+    g.textAlign = 'left';
+    g.fillStyle = '#7c2d12';
+    g.font = 'bold 38px "Georgia", "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(`To ${name}`, cardX + 34, cardY + 118);
+
+    // 明信片正文节选（自动换行两行 + 省略提示，勾起扫码拆封好奇心）
+    g.fillStyle = '#451a03';
+    g.font = '20px "PingFang SC", "Microsoft YaHei", sans-serif';
+    const previewLine1 = wishText.slice(0, 16);
+    const previewLine2 = wishText.length > 16 ? wishText.slice(16, 30) + '……' : '（扫码拆开完整动态祝福）';
+    g.fillText(previewLine1, cardX + 34, cardY + 165);
+    g.fillText(previewLine2, cardX + 34, cardY + 198);
+
+    // 中间横向虚线分隔（明信片撕拉票根质感）
+    g.strokeStyle = 'rgba(146, 64, 14, 0.28)';
+    g.setLineDash([6, 6]);
+    g.beginPath();
+    g.moveTo(cardX + 30, cardY + 226);
+    g.lineTo(cardX + cardW - 30, cardY + 226);
+    g.stroke();
+    g.setLineDash([]);
+
+    // 左下角：红色火漆印章 + 扫码引导文案
+    const sealX = cardX + 68, sealY = cardY + 312;
+    const sealG = g.createRadialGradient(sealX - 8, sealY - 8, 4, sealX, sealY, 34);
+    sealG.addColorStop(0, '#ef4444');
+    sealG.addColorStop(0.75, '#991b1b');
+    sealG.addColorStop(1, '#450a0a');
+    g.fillStyle = sealG;
+    g.beginPath(); g.arc(sealX, sealY, 34, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#fca5a5'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#fde68a'; g.font = 'bold 26px Georgia, serif'; g.textAlign = 'center';
+    g.fillText('❄', sealX, sealY + 9);
+
+    g.textAlign = 'left';
+    g.fillStyle = '#7c2d12';
+    g.font = 'bold 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('长按识别右侧邮票二维码', cardX + 118, cardY + 298);
+    g.fillStyle = '#92400e';
+    g.font = '18px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('开启全屏雪夜动态树与八音盒 ♫', cardX + 118, cardY + 332);
+
+    // 右下角：邮票齿孔边框二维码
+    const qrBoxX = cardX + cardW - 178, qrBoxY = cardY + 242, qrBoxSize = 146;
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.roundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12); g.fill();
+    g.strokeStyle = '#b45309'; g.lineWidth = 2; g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]);
 
     if (qrImg.width > 0) {
-      g.drawImage(qrImg, 260, 780, 230, 230);
+      g.drawImage(qrImg, qrBoxX + 8, qrBoxY + 8, qrBoxSize - 16, qrBoxSize - 16);
     }
 
-    g.fillStyle = '#fde68a';
-    g.font = '20px "PingFang SC", "Microsoft YaHei", sans-serif';
-    g.fillText('微信长按识别二维码 · 拆开你的冬日祝福 ❄', 375, 1065);
+    // 6. 卡片正下方小字注脚
+    g.textAlign = 'center';
+    g.fillStyle = 'rgba(253, 230, 138, 0.85)';
+    g.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('专属于你的冬日浪漫 · 2026 CHRISTMAS POSTCARD', W / 2, 1132);
 
     document.getElementById('qrPosterImg').src = c.toDataURL('image/png');
     toggleWorkbench(false);
